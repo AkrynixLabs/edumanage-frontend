@@ -158,12 +158,7 @@ export default function Navbar() {
 
           {/* Mobile buttons */}
           <div className="md:hidden flex items-center gap-2">
-            <Link
-              href="/typ"
-              className="inline-flex items-center justify-center rounded-xl bg-orange-400 px-3 py-2 text-xs font-semibold text-white shadow hover:bg-orange-500 transition"
-            >
-              Testing Your Preparedness
-            </Link>
+           
 
             <button
               type="button"
