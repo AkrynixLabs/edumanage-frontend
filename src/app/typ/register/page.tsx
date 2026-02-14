@@ -57,7 +57,7 @@ export default function TYPRegisterPage() {
               </h1>
 
               <p className="mt-4 text-gray-700 max-w-xl">
-                Register your school or create a student account to access comprehensive BECE practice questions.
+                Register your organization or create a student account to access comprehensive BECE practice questions.
               </p>
 
               <div className="mt-7 grid sm:grid-cols-2 gap-3 max-w-xl">
@@ -87,7 +87,7 @@ export default function TYPRegisterPage() {
                     ].join(" ")}
                   >
                     <Building2 className="inline h-4 w-4 mr-1.5" />
-                    School
+                    Organization
                   </button>
                   <button
                     type="button"
@@ -107,11 +107,11 @@ export default function TYPRegisterPage() {
                 <div className="mt-6 flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
-                      {registrationType === "school" ? "School Registration" : "Student Registration"}
+                      {registrationType === "school" ? "Organization Registration" : "Student Registration"}
                     </h2>
                     <p className="mt-1 text-sm text-gray-600">
                       {registrationType === "school" 
-                        ? "Register your school for TYP access"
+                        ? "Register your organization for TYP access"
                         : "Create your student account"}
                     </p>
                   </div>
@@ -153,14 +153,14 @@ export default function TYPRegisterPage() {
                         <div className="grid md:grid-cols-2 gap-4">
                           <Field
                             icon={Building2}
-                            label="School name"
+                            label="Organization name"
                             placeholder="e.g., Bright Future Academy"
                             required
                           />
                           <Field
                             icon={Mail}
-                            label="School email"
-                            placeholder="e.g., info@school.com"
+                            label="Organization email"
+                            placeholder="e.g., info@organization.com"
                             type="email"
                             required
                           />

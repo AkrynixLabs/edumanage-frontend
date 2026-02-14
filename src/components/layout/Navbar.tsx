@@ -278,6 +278,15 @@ export default function Navbar() {
                           <ArrowRight className="h-4 w-4 text-white/70 group-hover:text-white transition" />
                         </Link>
                       ))}
+
+                      <Link
+                        href="/typ"
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center justify-between rounded-2xl border border-orange-200 bg-orange-400 px-4 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-orange-500 transition"
+                      >
+                        <span>Testing Your Preparedness</span>
+                        <ArrowRight className="h-4 w-4 text-white/90 group-hover:text-white transition" />
+                      </Link>
                     </div>
 
                     <div className="mt-5 grid gap-3">

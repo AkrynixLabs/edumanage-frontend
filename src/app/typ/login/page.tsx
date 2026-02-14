@@ -8,7 +8,7 @@ import { Eye, EyeOff, ArrowRight, Lock, Mail, Target, Building2, User } from "lu
 export default function TYPLoginPage() {
   const [loginType, setLoginType] = useState<"school" | "individual">("school");
   const [email, setEmail] = useState("");
-  const [studentCode, setStudentCode] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -23,7 +23,7 @@ export default function TYPLoginPage() {
       return;
     }
 
-    if (loginType === "individual" && (!studentCode || !password)) {
+    if (loginType === "individual" && (!username || !password)) {
       setError("Please fill all fields.");
       return;
     }
@@ -81,7 +81,7 @@ export default function TYPLoginPage() {
                     ].join(" ")}
                   >
                     <Building2 className="inline h-4 w-4 mr-1.5" />
-                    School
+                    Organization
                   </button>
                   <button
                     type="button"
@@ -104,7 +104,7 @@ export default function TYPLoginPage() {
                   </h2>
                   <p className="mt-2 text-sm text-gray-600">
                     {loginType === "school" 
-                      ? "Access your school's TYP dashboard"
+                      ? "Access your organization's TYP dashboard"
                       : "Access your student account"}
                   </p>
                 </div>
@@ -119,7 +119,7 @@ export default function TYPLoginPage() {
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                         <input
                           type="email"
-                          placeholder="school@example.com"
+                          placeholder="organization@example.com"
                           className="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-3 text-gray-900 outline-none focus:ring-2 focus:ring-orange-200"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
@@ -130,16 +130,16 @@ export default function TYPLoginPage() {
                   ) : (
                     <div>
                       <label className="block text-sm font-semibold text-gray-700">
-                        Student Code
+                        Username
                       </label>
                       <div className="mt-2 relative">
                         <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                         <input
                           type="text"
-                          placeholder="e.g., STU2024001"
+                          placeholder="e.g., student123"
                           className="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-3 text-gray-900 outline-none focus:ring-2 focus:ring-orange-200"
-                          value={studentCode}
-                          onChange={(e) => setStudentCode(e.target.value)}
+                          value={username}
+                          onChange={(e) => setUsername(e.target.value)}
                           disabled={loading}
                         />
                       </div>
