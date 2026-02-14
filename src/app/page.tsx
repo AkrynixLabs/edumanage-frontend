@@ -221,12 +221,10 @@ export default function LandingPage() {
 
               <motion.h1
                 variants={fadeUp}
-                className="text-white leading-[1.05] tracking-tight leading-[1.05] tracking-tight"
+                className="mt-6 text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight text-white"
               >
-                <p className="mt-6 text-4xl md:text-6xl font-extrabold">
-                  EduManage{" "}
-                </p>
-                <span className="text-white/70 mt-6 text-2xl md:text-4xl font-extrabold">
+                EduManage{" "}
+                <span className="text-white/70 mt-2 block text-2xl md:text-4xl">
                   Smart School Management Made Simple
                 </span>
               </motion.h1>

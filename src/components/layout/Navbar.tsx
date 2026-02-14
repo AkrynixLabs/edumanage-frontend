@@ -142,6 +142,13 @@ export default function Navbar() {
             </div>
 
             <Link
+              href="/typ"
+              className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-orange-400 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-500 hover:-translate-y-0.5 transition-all"
+            >
+              Testing Your Preparedness
+            </Link>
+
+            <Link
               href="/login"
               className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700 hover:-translate-y-0.5 transition-all"
             >
@@ -149,15 +156,19 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile button */}
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 backdrop-blur px-3 py-2 shadow-sm hover:bg-white transition"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu className="h-5 w-5 text-gray-900" />
-          </button>
+          {/* Mobile buttons */}
+          <div className="md:hidden flex items-center gap-2">
+           
+
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 backdrop-blur px-3 py-2 shadow-sm hover:bg-white transition"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5 text-gray-900" />
+            </button>
+          </div>
         </nav>
       </div>
 
@@ -262,6 +273,15 @@ export default function Navbar() {
                           <ArrowRight className="h-4 w-4 text-white/70 group-hover:text-white transition" />
                         </Link>
                       ))}
+
+                      <Link
+                        href="/typ"
+                        onClick={() => setOpen(false)}
+                        className="group flex items-center justify-between rounded-2xl border border-orange-200 bg-orange-400 px-4 py-3 text-sm font-semibold text-white backdrop-blur hover:bg-orange-500 transition"
+                      >
+                        <span>Testing Your Preparedness</span>
+                        <ArrowRight className="h-4 w-4 text-white/90 group-hover:text-white transition" />
+                      </Link>
                     </div>
 
                     <div className="mt-5 grid gap-3">

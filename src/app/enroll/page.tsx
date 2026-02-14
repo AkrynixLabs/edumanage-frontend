@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 export default function EnrollPage() {
+  const [registrationType, setRegistrationType] = useState<"personal" | "organization">("organization");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -51,12 +52,11 @@ export default function EnrollPage() {
               </div>
 
               <h1 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
-                Register your institution on EduManage
+                Register on EduManage
               </h1>
 
               <p className="mt-4 text-white/75 max-w-xl">
-                Share your school details and we’ll help you onboard—especially for
-                Exams & Assessments.
+                Join as an individual or register your institution. We'll help you get started.
               </p>
 
               <div className="mt-7 grid sm:grid-cols-2 gap-3 max-w-xl">
@@ -75,13 +75,45 @@ export default function EnrollPage() {
             {/* Form card */}
             <div className="lg:flex lg:justify-end">
               <div className="w-full max-w-xl rounded-3xl border border-gray-200 bg-white p-8 md:p-10 shadow-2xl">
-                <div className="flex items-start justify-between gap-3">
+                {/* Tab Switcher */}
+                <div className="flex gap-2 p-1 rounded-xl bg-gray-100">
+                  <button
+                    type="button"
+                    onClick={() => setRegistrationType("organization")}
+                    className={[
+                      "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
+                      registrationType === "organization"
+                        ? "bg-white text-gray-900 shadow"
+                        : "text-gray-600 hover:text-gray-900"
+                    ].join(" ")}
+                  >
+                    <Building2 className="inline h-4 w-4 mr-1.5" />
+                    Organization
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRegistrationType("personal")}
+                    className={[
+                      "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
+                      registrationType === "personal"
+                        ? "bg-white text-gray-900 shadow"
+                        : "text-gray-600 hover:text-gray-900"
+                    ].join(" ")}
+                  >
+                    <User className="inline h-4 w-4 mr-1.5" />
+                    Personal
+                  </button>
+                </div>
+
+                <div className="mt-6 flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
-                      School registration
+                      {registrationType === "organization" ? "School registration" : "Personal registration"}
                     </h2>
                     <p className="mt-1 text-sm text-gray-600">
-                      Fill this once. We’ll reach out to confirm details.
+                      {registrationType === "organization" 
+                        ? "Fill this once. We'll reach out to confirm details."
+                        : "Create your individual account to get started."}
                     </p>
                   </div>
 
@@ -99,7 +131,7 @@ export default function EnrollPage() {
                           Registration received
                         </div>
                         <div className="mt-1 text-sm text-emerald-800">
-                          We’ll contact you soon to schedule onboarding and a demo.
+                          We'll contact you soon to schedule onboarding and a demo.
                         </div>
                       </div>
                     </div>
@@ -121,59 +153,106 @@ export default function EnrollPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <Field
-                        icon={Building2}
-                        label="School name"
-                        placeholder="e.g., Bright Future Academy"
-                        required
-                      />
-                      <Field
-                        icon={Mail}
-                        label="School email"
-                        placeholder="e.g., info@school.com"
-                        type="email"
-                        required
-                      />
-                    </div>
+                    {registrationType === "organization" ? (
+                      <>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <Field
+                            icon={Building2}
+                            label="School name"
+                            placeholder="e.g., Bright Future Academy"
+                            required
+                          />
+                          <Field
+                            icon={Mail}
+                            label="School email"
+                            placeholder="e.g., info@school.com"
+                            type="email"
+                            required
+                          />
+                        </div>
 
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <Field
-                        icon={User}
-                        label="Administrator name"
-                        placeholder="e.g., Headteacher / Admin"
-                        required
-                      />
-                      <Field
-                        icon={Phone}
-                        label="Phone number"
-                        placeholder="e.g., +233 24 000 0000"
-                      />
-                    </div>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <Field
+                            icon={User}
+                            label="Administrator name"
+                            placeholder="e.g., Headteacher / Admin"
+                            required
+                          />
+                          <Field
+                            icon={Phone}
+                            label="Phone number"
+                            placeholder="e.g., +233 24 000 0000"
+                          />
+                        </div>
 
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <Field
-                        icon={GraduationCap}
-                        label="School level"
-                        placeholder="Crèche – JHS / SHS"
-                      />
-                      <Field
-                        icon={Users}
-                        label="Estimated students"
-                        placeholder="e.g., 350"
-                      />
-                    </div>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <Field
+                            icon={GraduationCap}
+                            label="School level"
+                            placeholder="Crèche – JHS / SHS"
+                          />
+                          <Field
+                            icon={Users}
+                            label="Estimated students"
+                            placeholder="e.g., 350"
+                          />
+                        </div>
 
-                    <Field
-                      icon={MapPin}
-                      label="Location (optional)"
-                      placeholder="City / Region"
-                    />
+                        <Field
+                          icon={MapPin}
+                          label="Location (optional)"
+                          placeholder="City / Region"
+                        />
 
-                    <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
-                      <span className="font-semibold">Note:</span> After registration,
-                      we’ll confirm details and help you set up your Exams & Assessments.
-                    </div>
+                        <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+                          <span className="font-semibold">Note:</span> After registration,
+                          we'll confirm details and help you set up your Exams & Assessments.
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <Field
+                            icon={User}
+                            label="Full name"
+                            placeholder="e.g., John Doe"
+                            required
+                          />
+                          <Field
+                            icon={Mail}
+                            label="Email address"
+                            placeholder="e.g., john@example.com"
+                            type="email"
+                            required
+                          />
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <Field
+                            icon={Phone}
+                            label="Phone number"
+                            placeholder="e.g., +233 24 000 0000"
+                            required
+                          />
+                          <Field
+                            icon={GraduationCap}
+                            label="Role/Interest"
+                            placeholder="e.g., Teacher, Parent"
+                          />
+                        </div>
+
+                        <Field
+                          icon={MapPin}
+                          label="Location (optional)"
+                          placeholder="City / Region"
+                        />
+
+                        <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
+                          <span className="font-semibold">Note:</span> After registration,
+                          we'll contact you to discuss how EduManage can help you.
+                        </div>
+                      </>
+                    )}
 
                     <button
                       type="submit"
