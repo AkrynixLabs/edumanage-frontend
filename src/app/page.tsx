@@ -224,7 +224,7 @@ export default function LandingPage() {
                 className="mt-6 text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight text-white"
               >
                 EduManage{" "}
-                <span className="text-white/80 font-extrabold">
+                <span className="text-white/50 font-boldgit">
                   — Smart School Management Made Simple
                 </span>
               </motion.h1>

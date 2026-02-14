@@ -5,12 +5,13 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
-import { Eye, EyeOff, ArrowRight, Lock, Mail, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, ArrowRight, Lock, Mail, ShieldCheck, Building2, User } from "lucide-react";
 
 export default function LoginPage() {
   const { login, isAuthenticated } = useAuth();
   const router = useRouter();
 
+  const [loginType, setLoginType] = useState<"personal" | "organization">("organization");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -80,12 +81,44 @@ export default function LoginPage() {
             {/* Right: Card */}
             <div className="lg:flex lg:justify-end">
               <div className="w-full max-w-md rounded-3xl border border-gray-200 bg-white p-8 shadow-xl">
-                <div className="text-center">
+                {/* Tab Switcher */}
+                <div className="flex gap-2 p-1 rounded-xl bg-gray-100">
+                  <button
+                    type="button"
+                    onClick={() => setLoginType("organization")}
+                    className={[
+                      "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
+                      loginType === "organization"
+                        ? "bg-white text-gray-900 shadow"
+                        : "text-gray-600 hover:text-gray-900"
+                    ].join(" ")}
+                  >
+                    <Building2 className="inline h-4 w-4 mr-1.5" />
+                    Organization
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLoginType("personal")}
+                    className={[
+                      "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all",
+                      loginType === "personal"
+                        ? "bg-white text-gray-900 shadow"
+                        : "text-gray-600 hover:text-gray-900"
+                    ].join(" ")}
+                  >
+                    <User className="inline h-4 w-4 mr-1.5" />
+                    Personal
+                  </button>
+                </div>
+
+                <div className="mt-6 text-center">
                   <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
                     Sign in
                   </h2>
                   <p className="mt-2 text-sm text-gray-600">
-                    Enter your details to continue.
+                    {loginType === "organization" 
+                      ? "Access your school's dashboard"
+                      : "Access your personal account"}
                   </p>
                 </div>
 
@@ -99,7 +132,7 @@ export default function LoginPage() {
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                       <input
                         type="email"
-                        placeholder="name@school.com"
+                        placeholder={loginType === "organization" ? "name@school.com" : "your@email.com"}
                         className="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-4 py-3 text-gray-900 outline-none focus:ring-2 focus:ring-blue-200"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -168,7 +201,7 @@ export default function LoginPage() {
 
                   {/* Sign up */}
                   <p className="text-center text-sm text-gray-600">
-                    Don’t have an account?{" "}
+                    Don't have an account?{" "}
                     <Link
                       href="/enroll"
                       className="font-semibold text-blue-600 hover:text-blue-700"

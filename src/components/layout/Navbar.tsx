@@ -142,6 +142,13 @@ export default function Navbar() {
             </div>
 
             <Link
+              href="/typ"
+              className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-orange-400 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-500 hover:-translate-y-0.5 transition-all"
+            >
+              Testing Your Preparedness
+            </Link>
+
+            <Link
               href="/login"
               className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-700 hover:-translate-y-0.5 transition-all"
             >
@@ -149,15 +156,24 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile button */}
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 backdrop-blur px-3 py-2 shadow-sm hover:bg-white transition"
-            onClick={() => setOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu className="h-5 w-5 text-gray-900" />
-          </button>
+          {/* Mobile buttons */}
+          <div className="md:hidden flex items-center gap-2">
+            <Link
+              href="/typ"
+              className="inline-flex items-center justify-center rounded-xl bg-orange-400 px-3 py-2 text-xs font-semibold text-white shadow hover:bg-orange-500 transition"
+            >
+              Testing Your Preparedness
+            </Link>
+
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-xl border border-gray-200 bg-white/70 backdrop-blur px-3 py-2 shadow-sm hover:bg-white transition"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5 text-gray-900" />
+            </button>
+          </div>
         </nav>
       </div>
 
