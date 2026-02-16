@@ -1,4 +1,4 @@
-const TOKEN_KEY = "edumanage_token";
+const TOKEN_KEY = "Adillis Edu_token";
 
 export const tokenStorage = {
   get() {

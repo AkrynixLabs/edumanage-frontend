@@ -14,13 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EduManage",
+  title: "Adillis Edu - One Platform. Every Exam. Every Future.",
   description:
-    "An education management platform to \
-    streamline administrative tasks and enhance learning experiences.",
+    "Global education infrastructure platform. A unified learning, testing, and teacher-growth ecosystem for emerging markets. Access world-class exam preparation, live classes, and career pathways.",
   icons: {
-    icon: "/favicon.png",
-    apple: "/apple-touch-icon.png",
+    icon: "/assets/logo.png",
+    apple: "/assets/logo.png",
   }
 };
 
@@ -33,6 +32,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        suppressHydrationWarning
       >
         <AuthProvider>{children}</AuthProvider>
       </body>

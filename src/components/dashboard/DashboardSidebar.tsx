@@ -8,7 +8,7 @@ export default function DashboardSidebar() {
 
   return (
     <aside className="w-64 bg-white border-r p-6">
-      <div className="font-bold text-xl mb-8">EduManage</div>
+      <div className="font-bold text-xl mb-8">Adillis Edu</div>
 
       <nav className="space-y-3 text-sm">
         <Link href="/dashboard" className="block hover:text-blue-600">
