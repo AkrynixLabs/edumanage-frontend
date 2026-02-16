@@ -16,7 +16,7 @@ export default function ContactPage() {
 
         <div className="relative max-w-5xl mx-auto px-6 py-24 text-center">
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white">
-            Contact EduManage
+            Contact Adillis Edu
           </h1>
           <p className="mt-4 text-lg text-white/75 max-w-2xl mx-auto">
             Have questions or want a demo of our Examination & Assessment module?
@@ -113,7 +113,7 @@ export default function ContactPage() {
               </button>
 
               <p className="text-xs text-gray-500 text-center">
-                By submitting, you agree to be contacted about EduManage.
+                By submitting, you agree to be contacted about Adillis Edu.
               </p>
             </form>
           </div>
@@ -124,13 +124,13 @@ export default function ContactPage() {
       <footer className="bg-gray-950 text-gray-400">
         <div className="max-w-7xl mx-auto px-6 py-10 text-center">
           <div className="text-white font-extrabold tracking-tight">
-            EduManage
+            Adillis Edu
           </div>
           <p className="mt-1 text-sm">
             School Management Platform
           </p>
           <div className="mt-6 text-sm">
-            © {new Date().getFullYear()} EduManage. All rights reserved.
+            © {new Date().getFullYear()} Adillis Edu. All rights reserved.
           </div>
         </div>
       </footer>
