@@ -107,7 +107,7 @@ export default function Navbar() {
             <Link
               href="https://testingyourpreparedness.com"
               target="_blank"
-              className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-orange-400 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-orange-500 hover:-translate-y-0.5 transition-all"
+              className="ml-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-blue-600 hover:-translate-y-0.5 transition-all"
             >
               Testing Your Preparedness
             </Link>
@@ -148,7 +148,7 @@ export default function Navbar() {
             />
 
             <motion.aside
-              className="fixed right-0 top-0 z-[60] h-[100dvh] w-[86%] max-w-sm border-l border-white/10 shadow-2xl"
+              className="fixed right-0 top-0 z-60 h-dvh w-[86%] max-w-sm border-l border-white/10 shadow-2xl"
               initial={{ x: "110%" }}
               animate={{ x: 0 }}
               exit={{ x: "110%" }}
@@ -157,7 +157,7 @@ export default function Navbar() {
               role="dialog"
               aria-modal="true"
             >
-              <div className="relative h-full overflow-hidden bg-gradient-to-b from-slate-950 via-blue-950 to-white">
+              <div className="relative h-full overflow-hidden bg-linear-to-b from-slate-950 via-blue-950 to-white">
                 <div className="pointer-events-none absolute inset-0">
                   <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-500/30 blur-3xl" />
                   <div className="absolute top-40 -left-24 h-64 w-64 rounded-full bg-teal-400/25 blur-3xl" />
@@ -220,7 +220,7 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  <div className="h-10 bg-gradient-to-b from-transparent to-white/20" />
+                  <div className="h-10 bg-linear-to-b from-transparent to-white/20" />
                 </div>
               </div>
             </motion.aside>
