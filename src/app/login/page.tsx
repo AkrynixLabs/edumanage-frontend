@@ -65,7 +65,7 @@ export default function LoginPage() {
               </div>
 
               <h1 className="mt-5 text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-                Welcome back to EduManage
+                Welcome back to Adillis Edu
               </h1>
 
               <p className="mt-4 text-white/75 text-lg max-w-xl">
@@ -214,12 +214,12 @@ export default function LoginPage() {
                 {/* Divider */}
                 <div className="mt-7 flex items-center gap-3">
                   <div className="h-px flex-1 bg-gray-200" />
-                  <span className="text-xs text-gray-500">EduManage</span>
+                  <span className="text-xs text-gray-500">Adillis Edu</span>
                   <div className="h-px flex-1 bg-gray-200" />
                 </div>
 
                 <div className="mt-5 text-xs text-gray-500 text-center">
-                  By signing in, you agree to EduManage policies.
+                  By signing in, you agree to Adillis Edu policies.
                 </div>
               </div>
             </div>

@@ -52,7 +52,7 @@ export default function EnrollPage() {
               </div>
 
               <h1 className="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
-                Register on EduManage
+                Register on Adillis Edu
               </h1>
 
               <p className="mt-4 text-white/75 max-w-xl">
@@ -249,7 +249,7 @@ export default function EnrollPage() {
 
                         <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 text-sm text-gray-700">
                           <span className="font-semibold">Note:</span> After registration,
-                          we'll contact you to discuss how EduManage can help you.
+                          we'll contact you to discuss how Adillis Edu can help you.
                         </div>
                       </>
                     )}
@@ -264,7 +264,7 @@ export default function EnrollPage() {
                     </button>
 
                     <div className="text-xs text-gray-500 text-center">
-                      By submitting, you agree to be contacted about EduManage.
+                      By submitting, you agree to be contacted about Adillis Edu.
                     </div>
                   </form>
                 )}

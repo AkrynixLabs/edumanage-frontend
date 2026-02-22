@@ -1,7 +1,7 @@
-# EduManage Frontend
+# Adillis Edu Frontend
 
-EduManage Frontend is the **web client** for the EduManage platform.  
-It is built with **Next.js** and provides the user interface for schools, administrators, teachers, students, and parents to interact with the EduManage Core API.
+Adillis Edu Frontend is the **web client** for the Adillis Edu platform.  
+It is built with **Next.js** and provides the user interface for schools, administrators, teachers, students, and parents to interact with the Adillis Edu Core API.
 
 This application is responsible for **presentation, client-side state, and user experience**, while all **security, permissions, and data integrity** are enforced by the backend.
 
@@ -11,7 +11,7 @@ This application is responsible for **presentation, client-side state, and user 
 
 The frontend exists to:
 
-- Authenticate users via the EduManage Core API
+- Authenticate users via the Adillis Edu Core API
 - Provide role-based user interfaces
 - Consume backend APIs securely
 - Manage client-side session state
@@ -33,7 +33,7 @@ Auth Context & Hooks
 ↓
 API Service Layer (JWT attached)
 ↓
-EduManage Core API
+Adillis Edu Core API
 
 ```
 

@@ -2,31 +2,29 @@
 
 import Navbar from "@/components/layout/Navbar";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import React, { useMemo, useRef, useState } from "react";
+import { motion, useInView, Variants } from "framer-motion";
+import React, { useRef } from "react";
 import {
   ArrowRight,
   BarChart3,
-  BookOpen,
   CalendarDays,
   CheckCircle2,
   ClipboardCheck,
-  FileText,
-  GraduationCap,
   Lock,
   MessageSquare,
   ShieldCheck,
   Sparkles,
+  Target,
   Timer,
   Users,
 } from "lucide-react";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
-const stagger = {
+const stagger: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08 } },
 };
@@ -135,68 +133,6 @@ function MiniBadge({ children }: { children: React.ReactNode }) {
 }
 
 export default function LandingPage() {
-  const [activeExamTab, setActiveExamTab] = useState<
-    "creation" | "bank" | "entry" | "slips" | "analytics"
-  >("creation");
-
-  const examTabs = useMemo(
-    () => [
-      {
-        key: "creation" as const,
-        icon: FileText,
-        title: "Test & Exam Creation",
-        bullets: [
-          "Set title, subject, class, total marks, duration, and instructions.",
-          "Schedule open/close dates for online submissions (optional).",
-          "Keep drafts, duplicate exams, and reuse structure across terms.",
-        ],
-      },
-      {
-        key: "bank" as const,
-        icon: BookOpen,
-        title: "Question Bank",
-        bullets: [
-          "Build a reusable repository of questions by subject and topic.",
-          "Supports Multiple Choice, True/False, Short Answer, Essay.",
-          "Tag by difficulty and learning objective for faster paper setup.",
-        ],
-      },
-      {
-        key: "entry" as const,
-        icon: ClipboardCheck,
-        title: "Result Entry & Management",
-        bullets: [
-          "Secure score entry with role-based access and audit-friendly tracking.",
-          "Validation to reduce mistakes (missing scores, out-of-range marks).",
-          "Bulk import-ready structure for quick updates when needed.",
-        ],
-      },
-      {
-        key: "slips" as const,
-        icon: GraduationCap,
-        title: "Result Slips",
-        bullets: [
-          "Auto-generate student result slips after approval.",
-          "Clean layout for printing and sharing (per term/per exam).",
-          "Optional remarks and signatures to match school format.",
-        ],
-      },
-      {
-        key: "analytics" as const,
-        icon: BarChart3,
-        title: "Result Analytics",
-        bullets: [
-          "Basic charts for class performance: average, highest, lowest.",
-          "Spot trends early and support intervention planning.",
-          "Compare performance across subjects and periods.",
-        ],
-      },
-    ],
-    []
-  );
-
-  const activeTab = examTabs.find((t) => t.key === activeExamTab)!;
-
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <Navbar />
@@ -223,8 +159,8 @@ export default function LandingPage() {
                 variants={fadeUp}
                 className="mt-6 text-4xl md:text-6xl font-extrabold leading-[1.05] tracking-tight text-white"
               >
-                EduManage{" "}
-                <span className="text-white/70 mt-2 block text-2xl md:text-4xl">
+                Adillis Edu{" "}
+                <span className="text-white/70 mt-2 block text-2xl md:text-2xl">
                   Smart School Management Made Simple
                 </span>
               </motion.h1>
@@ -249,7 +185,7 @@ export default function LandingPage() {
                 </Link>
 
                 <Link
-                  href="#contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3 font-semibold text-white backdrop-blur hover:bg-white/10 transition-all"
                 >
                   Contact Us <MessageSquare className="h-4 w-4" />
@@ -277,7 +213,7 @@ export default function LandingPage() {
                     <div className="h-2.5 w-2.5 rounded-full bg-white/30" />
                     <div className="h-2.5 w-2.5 rounded-full bg-white/20" />
                     <div className="h-2.5 w-2.5 rounded-full bg-white/10" />
-                    <span className="ml-2 text-sm">EduManage Dashboard</span>
+                    <span className="ml-2 text-sm">Adillis Edu Dashboard</span>
                   </div>
                   <span className="text-xs text-white/60">Preview</span>
                 </div>
@@ -377,6 +313,59 @@ export default function LandingPage() {
         <div className="h-16 md:h-24 bg-gradient-to-b from-transparent to-white" />
       </section>
 
+      {/* MISSION, VISION, TAGLINE */}
+      <Section className="bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-6 py-20">
+          <motion.div variants={fadeUp} className="text-center max-w-3xl mx-auto mb-16">
+            {/* <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+              <Sparkles className="h-4 w-4" />
+              Our Purpose
+            </div> */}
+            <h2 className="mt-6 text-3xl md:text-4xl font-extrabold tracking-tight">
+              One Platform. Every Exam. Every Future.
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <motion.div variants={fadeUp}>
+              <Card className="h-full">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 border border-blue-100 mb-4">
+                  <Target className="h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-extrabold text-gray-900 mb-3">Mission</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  To give every student and teacher in emerging markets access to world-class learning, guidance, and opportunity.
+                </p>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeUp}>
+              <Card className="h-full">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-100 mb-4">
+                  <Sparkles className="h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-extrabold text-gray-900 mb-3">Vision</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  To become the most trusted digital education network across Africa and the developing world.
+                </p>
+              </Card>
+            </motion.div>
+
+            <motion.div variants={fadeUp}>
+              <Card className="h-full">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 border border-indigo-100 mb-4">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <h3 className="text-xl font-extrabold text-gray-900 mb-3">What We Are</h3>
+                <p className="text-gray-600 leading-relaxed">
+                  A global education infrastructure platform, the operating system for education in emerging markets.
+                </p>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </Section>
+
       {/* PROBLEM -> SOLUTION */}
       <Section id="problems" className="bg-white">
         <div className="max-w-7xl mx-auto px-6 py-20">
@@ -385,7 +374,7 @@ export default function LandingPage() {
               From chaos to clarity
             </h2>
             <p className="mt-4 text-gray-600">
-              EduManage reduces errors, saves time, and gives your school a single
+              Adillis Edu reduces errors, saves time, and gives your school a single
               source of truth.
             </p>
           </motion.div>
@@ -532,7 +521,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-6 py-20">
           <motion.div variants={fadeUp} className="text-center max-w-2xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-              How EduManage works
+              How Adillis Edu works
             </h2>
             <p className="mt-4 text-gray-600">
               Simple onboarding. Your school is ready in steps — not weeks.
@@ -582,7 +571,7 @@ export default function LandingPage() {
                 Who it’s for
               </h2>
               <p className="mt-4 text-gray-600">
-                EduManage is built for the real day-to-day of schools.
+                Adillis Edu is built for the real day-to-day of schools.
               </p>
 
               <div className="mt-8 space-y-4">
@@ -614,7 +603,7 @@ export default function LandingPage() {
               <div className="rounded-3xl border border-gray-200 bg-gradient-to-br from-blue-50 via-white to-teal-50 p-8">
                 <div className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-gray-200 px-3 py-1 text-sm font-semibold text-gray-800">
                   <Sparkles className="h-4 w-4 text-blue-700" />
-                  Why EduManage
+                  Why Adillis Edu
                 </div>
 
                 <h3 className="mt-4 text-2xl font-extrabold tracking-tight">
@@ -623,7 +612,7 @@ export default function LandingPage() {
 
                 <div className="mt-6 space-y-3">
                   {[
-                    "Easy to use (teachers don’t struggle)",
+                    "Easy to use",
                     "Designed for school workflows",
                     "Scalable for growing institutions",
                     "Modern & secure technology approach",
@@ -684,7 +673,7 @@ export default function LandingPage() {
               Ready to modernize your school?
             </h2>
             <p className="mt-4 text-white/70 max-w-2xl mx-auto">
-              Get a guided demo of your Exams & Assessments and see how EduManage
+              Get a guided demo of your Exams & Assessments and see how Adillis Edu
               reduces errors and speeds up end-of-term workflows.
             </p>
 
@@ -697,7 +686,7 @@ export default function LandingPage() {
               </Link>
 
               <Link
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 font-semibold text-white hover:bg-white/10 transition-all"
               >
                 Talk to Us <MessageSquare className="h-4 w-4" />
@@ -712,7 +701,7 @@ export default function LandingPage() {
     <footer className="bg-gray-950 text-gray-400">
   <div className="max-w-7xl mx-auto px-6 py-6">
     <div className="border-t border-white/10 pt-4 text-sm text-center">
-      © {new Date().getFullYear()} EduManage. All rights reserved.
+      © {new Date().getFullYear()} Adillis Edu. All rights reserved.
     </div>
   </div>
 </footer>
