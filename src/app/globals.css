@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --muted: #475569;
+  --line: rgba(148, 163, 184, 0.22);
 }
 
 @theme inline {
@@ -14,13 +17,137 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617;
+    --foreground: #e2e8f0;
+    --surface: #0f172a;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top, rgba(14, 165, 233, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(248, 250, 252, 0.94));
+}
+
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.22);
+  color: var(--foreground);
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding: 0 1rem;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.proof-stage {
+  perspective: 1600px;
+}
+
+.proof-ribbon {
+  overflow: hidden;
+  width: 100%;
+}
+
+.proof-track {
+  display: flex;
+  width: max-content;
+  gap: 0.95rem;
+  padding: 0.6rem 0;
+  animation: proof-scroll 34s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.proof-ribbon:hover .proof-track,
+.proof-ribbon:active .proof-track,
+.proof-ribbon:focus-within .proof-track,
+.proof-track:hover {
+  animation-play-state: paused;
+}
+
+.proof-card {
+  position: relative;
+  transform: translateZ(0) scale(0.985);
+  opacity: 0.94;
+  margin-block: 0.15rem;
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.proof-card:hover {
+  transform: translateY(-3px) scale(1.005);
+  opacity: 1;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+}
+
+.proof-card:focus-visible {
+  transform: translateY(-3px) scale(1.005);
+  opacity: 1;
+  box-shadow:
+    0 18px 36px rgba(15, 23, 42, 0.14),
+    0 0 0 2px rgba(125, 211, 252, 0.75);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@keyframes proof-scroll {
+  from {
+    transform: translate3d(calc(-50% - 0.5rem), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
 }
