@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Adillis Edu - One Platform. Every Exam. Every Future.",
+  title: "Adillis Edu | School Management and Examination Platform",
   description:
-    "Global education infrastructure platform. A unified learning, testing, and teacher-growth ecosystem for emerging markets. Access world-class exam preparation, live classes, and career pathways.",
+    "Adillis Edu helps modern African schools manage admissions, student records, exams, results, reporting, and communication in one secure platform.",
   icons: {
     icon: "/assets/logo.png",
     apple: "/assets/logo.png",
