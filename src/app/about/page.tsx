@@ -67,7 +67,7 @@ export default function AboutPage() {
                 The Story
               </p>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight">
-                Why Adillis Edu exists
+               The Inspiration Behind Adillis Edu
               </h2>
             </div>
 
